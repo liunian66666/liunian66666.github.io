@@ -1,0 +1,144 @@
+/* ============================================================
+   视觉增强层 · Enhancement layer
+   加载顺序：styles.css → enhance.css（覆盖式，不改动原文件）
+   设计准则：移动优先 / 有主张的排版 / 有目的的色彩 /
+            交互有反馈 / 无障碍不可妥协 / 每页一个记忆点
+   ============================================================ */
+
+:root{
+  /* 有辨识度的字体配对：几何展示体 + 中文黑体 + 等宽体 */
+  --font-display:"Space Grotesk","Noto Sans SC",sans-serif;
+  --font-body:"Noto Sans SC","Space Grotesk",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  /* 70-20-10：深墨蓝底(70) / 酸性绿+骨白(20) / 冷蓝点缀(10) */
+  --accent-2:#7dd3fc;
+  --bg-deep:#080e16;
+}
+
+/* ---------- 1. 字体：弃用 Inter，建立排版主张 ---------- */
+body{font-family:var(--font-body);letter-spacing:.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,.brand,.button,.filter,.nav-cta,.hero-meta strong,.case-num,.section-kicker,.eyebrow,.strip-title,.pill,.footer-inner{font-family:var(--font-display)}
+code,.sql-code,.code-lines,.review-badge,.hero-meta strong,.case-num,.flow-status{font-family:var(--font-mono)}
+
+/* 标题：戏剧化字号跳跃 + 紧凑字距 */
+.hero h1{font-weight:700;letter-spacing:-.075em;line-height:1.1}
+.hero h1 em,.about-section h2 em{
+  background:linear-gradient(100deg,var(--accent) 0%,#dcffa8 52%,var(--accent) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.section-heading h2,.deep-title h2,.about-section h2{font-weight:700;letter-spacing:-.06em}
+.card-content h3{font-weight:650;letter-spacing:-.04em}
+
+/* ---------- 2. 背景纵深：光晕 + 网格 + 极淡噪点，拒绝纯色平铺 ---------- */
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 520px at 80% -6%,rgba(180,240,111,.11),transparent 60%),
+    radial-gradient(760px 540px at 4% 8%,rgba(125,211,252,.085),transparent 58%),
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:auto,auto,46px 46px,46px 46px;
+  background-attachment:fixed;
+}
+/* 噪点纹理覆盖层：不拦截交互 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.03;mix-blend-mode:overlay;
+}
+
+/* ---------- 3. 阅读进度条：顶部记忆点 ---------- */
+.read-progress{
+  position:fixed;top:0;left:0;height:2px;width:0;z-index:80;
+  background:linear-gradient(90deg,var(--accent-2),var(--accent));
+  box-shadow:0 0 10px rgba(180,240,111,.7);transition:width .08s linear;
+}
+
+/* ---------- 4. 首屏：加载即交错入场 ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes visualIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+html.js-ready .hero-copy>*{opacity:0;animation:riseIn .78s cubic-bezier(.22,.7,.28,1) forwards}
+html.js-ready .hero-copy>*:nth-child(1){animation-delay:.05s}
+html.js-ready .hero-copy>*:nth-child(2){animation-delay:.14s}
+html.js-ready .hero-copy>*:nth-child(3){animation-delay:.23s}
+html.js-ready .hero-copy>*:nth-child(4){animation-delay:.32s}
+html.js-ready .hero-copy>*:nth-child(5){animation-delay:.41s}
+html.js-ready .hero-visual{opacity:0;animation:visualIn 1s cubic-bezier(.22,.7,.28,1) .18s forwards}
+
+/* ---------- 5. 首屏记忆点：沿连接线奔流的信号光 ---------- */
+.flow-line{position:relative;overflow:hidden}
+.flow-line::after{
+  content:"";position:absolute;left:0;width:100%;height:45%;
+  background:linear-gradient(transparent,var(--accent) 50%,transparent);
+  animation:flowRun 2.6s ease-in-out infinite;
+}
+.flow-line.l1::after{animation-delay:0s}
+.flow-line.l2::after{animation-delay:.35s}
+.flow-line.l3::after{animation-delay:.7s}
+@keyframes flowRun{0%{top:-45%;opacity:0}18%{opacity:1}82%{opacity:1}100%{top:100%;opacity:0}}
+/* Agent 决策节点呼吸 */
+.card-agent{animation:agentPulse 3.4s ease-in-out infinite}
+@keyframes agentPulse{0%,100%{box-shadow:0 10px 25px #02091566,0 0 0 0 rgba(180,240,111,0)}50%{box-shadow:0 10px 25px #02091566,0 0 22px 1px rgba(180,240,111,.16)}}
+/* 状态灯脉冲 */
+.pulse{animation:pulseGlow 2.2s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{opacity:1;box-shadow:0 0 16px var(--accent)}50%{opacity:.55;box-shadow:0 0 6px var(--accent)}}
+
+/* ---------- 6. 滚动入场：交错揭示（由 JS 注入 .reveal / .in） ---------- */
+html.js-ready .reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .72s cubic-bezier(.22,.7,.28,1),transform .72s cubic-bezier(.22,.7,.28,1);
+}
+html.js-ready .reveal.in{opacity:1;transform:none}
+html.js-ready .reveal[data-d="1"]{transition-delay:.08s}
+html.js-ready .reveal[data-d="2"]{transition-delay:.16s}
+html.js-ready .reveal[data-d="3"]{transition-delay:.24s}
+html.js-ready .reveal[data-d="4"]{transition-delay:.32s}
+html.js-ready .reveal[data-d="5"]{transition-delay:.40s}
+
+/* ---------- 7. 卡片质感：顶部高光 + 光泽扫过 ---------- */
+.project-card{position:relative}
+.project-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:2;
+  background:linear-gradient(90deg,transparent,var(--accent-2),transparent);
+  opacity:.28;transition:opacity .35s;
+}
+.project-card:hover::before{opacity:.95}
+.card-image{position:relative}
+.card-image::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.14) 48%,transparent 64%);
+  transform:translateX(-125%);transition:transform .75s cubic-bezier(.22,.7,.28,1);
+}
+.project-card:hover .card-image::after{transform:translateX(125%)}
+.project-card:hover{border-color:var(--accent);box-shadow:0 18px 45px rgba(0,0,0,.4)}
+.card-arrow{transition:transform .3s cubic-bezier(.22,.7,.28,1)}
+.project-card:hover .card-arrow{transform:translate(3px,-3px)}
+
+/* ---------- 8. 交互即时反馈：按压回弹 + 过渡 ---------- */
+.button,.nav-cta,.filter{transition:transform .16s ease,background .25s,border-color .25s,color .25s}
+.button:active,.nav-cta:active,.filter:active{transform:scale(.96)}
+.filter{transition:transform .16s ease,background .25s,border-color .25s,color .25s}
+.site-header nav a,.card-links a,.footer-inner a{transition:color .2s}
+/* 数字滚动时的等宽稳定 */
+.hero-meta strong{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+
+/* ---------- 9. 无障碍：可见焦点态 ---------- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip-link:focus{outline:2px solid #000}
+
+/* ---------- 10. 响应式：移动端收敛纵深与动效 ---------- */
+@media(max-width:620px){
+  body{background-attachment:scroll;background-size:auto,auto,34px 34px,34px 34px}
+  .flow-line::after{animation:none;display:none}
+  .card-agent{animation:none}
+  body::after{opacity:.02}
+}
+
+/* ---------- 11. 尊重系统减少动效偏好 ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.js-ready .reveal,
+  html.js-ready .hero-copy>*,
+  html.js-ready .hero-visual{opacity:1!important;transform:none!important}
+  .read-progress{display:none}
+}
