@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="曹浩冉的 AI Agent 工程作品集：多 Agent 电商智能客服、企业数据分析、Chiron 求职决策与模拟面试、科研事务助理、多 Agent 客服与代码审查工具。">
+  <meta name="theme-color" content="#0b1220">
+  <title>曹浩冉 | AI Agent 工程作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;650;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../enhance.css">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="返回首页"><span class="brand-mark">C<span>.</span></span><span>曹浩冉 <small>/ AI ENGINEERING</small></span></a>
+      <nav aria-label="主导航"><a href="#work">项目</a><a href="#approach">方法</a><a href="#about">关于</a></nav>
+      <a class="nav-cta" href="#work">探索作品 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> AI AGENT · RAG · APPLICATION ENGINEERING</p>
+        <h1>让 AI 从<br><em>回答问题</em><br>走向完成任务。</h1>
+        <p class="hero-lede">我是曹浩冉，围绕 Agent 编排、知识检索与业务系统集成，构建能够解释过程、约束行为并接受验证的 AI 应用。</p>
+        <div class="hero-actions"><a class="button button-primary" href="#work">查看项目 <span>↗</span></a><a class="button button-ghost" href="#approach">了解我的方法 <span>↓</span></a></div>
+        <div class="hero-meta"><span><strong data-count="6">06</strong> 个项目案例</span><span><strong data-count="5">05</strong> 类应用场景</span><span><strong data-count="1">01</strong> 条工程主线</span></div>
+      </div>
+      <div class="hero-visual" aria-label="从输入到 Agent 决策、工具与可追溯结果的流程示意">
+        <div class="visual-grid"></div>
+        <div class="flow-label top-label">SYSTEM / 01</div>
+        <div class="flow-card card-input"><span class="flow-icon">↳</span><div><small>INPUT</small><strong>真实业务问题</strong></div><span class="flow-status">RECEIVED</span></div>
+        <div class="flow-line l1"></div>
+        <div class="flow-card card-agent"><span class="flow-icon agent-icon">✳</span><div><small>ORCHESTRATION</small><strong>Agent 理解与决策</strong></div><span class="flow-status active">ROUTING</span></div>
+        <div class="flow-line l2"></div>
+        <div class="flow-split"><div><small>KNOWLEDGE</small><strong>RAG / 证据</strong></div><div><small>ACTION</small><strong>工具 / 审批</strong></div></div>
+        <div class="flow-line l3"></div>
+        <div class="flow-card card-result"><span class="flow-icon result-icon">✓</span><div><small>OUTPUT</small><strong>可追溯的结果</strong></div><span class="flow-status">VERIFIED</span></div>
+        <div class="flow-label bottom-label">DESIGNED TO BE TESTED ↗</div>
+      </div>
+    </section>
+
+    <section class="intro-strip"><div class="wrap intro-inner"><span class="strip-title">我的关注点</span><span>复杂流程中的可控 AI</span><span>知识与业务数据的边界</span><span>从原型走向可验证的工程实现</span></div></section>
+
+    <section class="work-section wrap" id="work">
+      <div class="section-heading"><div><p class="section-kicker">SELECTED WORK / 2026</p><h2>项目实践<span class="dot">.</span></h2></div><p>六个项目，覆盖客户服务、数据分析、求职与面试、科研协作和开发者工具。点击案例了解业务问题、实现方式和当前边界。</p></div>
+      <div class="filter-bar" role="group" aria-label="按场景筛选项目"><button class="filter active" data-filter="all" aria-pressed="true">全部项目 <b>06</b></button><button class="filter" data-filter="service" aria-pressed="false">客户服务 <b>02</b></button><button class="filter" data-filter="career" aria-pressed="false">求职与面试 <b>01</b></button><button class="filter" data-filter="research" aria-pressed="false">科研协作 <b>01</b></button><button class="filter" data-filter="developer" aria-pressed="false">开发者工具 <b>01</b></button><button class="filter" data-filter="data" aria-pressed="false">数据分析 <b>01</b></button></div>
+      <div class="project-grid">
+        <article class="project-card featured" data-category="service" id="customer-service"><div class="card-image image-blue"><img src="../assets/customer-service.png" alt="多租户客服系统的工单管理界面" loading="lazy"><span class="image-index">01 / 06</span></div><div class="card-content"><div class="card-top"><span class="pill">多 Agent · 电商智能客服</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>多 Agent 电商智能客服系统</h3><p>面向电商复合咨询，由 Supervisor 协调 FAQ、订单和通用 Agent；结合长对话记忆、政策证据校验与人工接管，让回答可追溯、订单查询有权限边界。</p><div class="tag-row"><span>FastAPI</span><span>LangGraph</span><span>Qdrant</span><span>WebSocket</span></div><div class="card-links"><a href="./customer-service/">查看运行演示 →</a><a href="https://github.com/liunian66666/support-multiagent" target="_blank" rel="noopener noreferrer">项目仓库 ↗</a><a href="#case-customer">阅读案例 ↓</a></div></div></article>
+        <article class="project-card" data-category="data" id="data-analysis"><div class="card-image image-cyan"><img src="../assets/deepeye-sql-results.png" alt="DeepEye-SQL 运行结果页：三版 SQL、阶段耗时与查询结果" loading="lazy"><span class="image-index">02 / 06</span></div><div class="card-content"><div class="card-top"><span class="pill">企业数据分析 · Text-to-SQL</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>企业数据分析 Agent · DeepEye-SQL</h3><p>把自然语言问题转为可核验的企业数据分析：LangGraph 调用业务口径检索与 Text-to-SQL 工具，在只读边界内执行查询，并展示图表、过程与用量。</p><div class="tag-row"><span>FastAPI</span><span>LangGraph</span><span>RAG</span><span>SQLite</span></div><div class="card-links"><a href="./data-analysis/">查看运行演示 →</a><a href="../deepeye-sql/">交互案例预览 ↗</a><a href="https://github.com/liunian66666/text2Sql" target="_blank" rel="noopener noreferrer">项目仓库 ↗</a><a href="#case-data">阅读案例 ↓</a></div></div></article>
+        <article class="project-card" data-category="career" id="chiron"><div class="card-image image-rose"><img src="../assets/chiron-interview.webp" alt="Chiron Agent 岗位定向模拟面试界面" loading="lazy"><span class="image-index">03 / 06</span></div><div class="card-content"><div class="card-top"><span class="pill">求职决策 · 模拟面试</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>Chiron · 求职决策与面试 Agent</h3><p>从简历与岗位要求出发，生成有证据的岗位匹配判断，再进入定向模拟面试、追问、逐题反馈和复盘；覆盖从准备材料到能力画像的连续流程。</p><div class="tag-row"><span>React</span><span>Java BFF</span><span>FastAPI</span><span>LangGraph</span></div><div class="card-links"><a href="./chiron/">查看运行演示 →</a><a href="#case-chiron">阅读案例 ↓</a></div></div></article>
+        <article class="project-card" data-category="research" id="labpilot"><div class="card-image image-violet"><img src="../assets/labpilot.png" alt="LabPilot 周报草稿界面" loading="lazy"><span class="image-index">04 / 06</span></div><div class="card-content"><div class="card-top"><span class="pill">科研协作 · 个人原型</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>LabPilot</h3><p>从组会纪要提取可追溯任务，汇集待办与进展生成有依据的周报草稿；支持按用户检索 Zotero 文献，邮件发送前需人工确认。</p><div class="tag-row"><span>FastAPI</span><span>Vue 3</span><span>RAG</span><span>Zotero MCP</span></div><div class="card-links"><a href="./labpilot/">查看运行演示 →</a><a href="https://liunian66666.github.io/LabPilot/" target="_blank" rel="noopener noreferrer">交互预览 ↗</a><a href="https://github.com/liunian66666/LabPilot" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><a href="#case-labpilot">阅读案例 ↓</a></div></div></article>
+        <article class="project-card" data-category="service" id="support-agent"><div class="card-image image-orange"><img src="../assets/support-agent.png" alt="Support Agent 订单查询与执行轨迹界面" loading="lazy"><span class="image-index">05 / 06</span></div><div class="card-content"><div class="card-top"><span class="pill">客服后端 · 本地验收</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>Support Agent</h3><p>用 LangGraph 路由订单、退款、支付与 FAQ 专项 Agent；结合分范围知识检索、审批检查点和人工工单，让演示业务操作可追溯、可恢复。</p><div class="tag-row"><span>LangGraph</span><span>FastAPI</span><span>Milvus</span><span>Redis</span></div><div class="card-links"><a href="./support-agent/">查看运行演示 →</a><a href="https://support-agent-htg6lfc8qdjeez9bhx8b9o.streamlit.app/" target="_blank" rel="noopener noreferrer">旧版线上演示 ↗</a><a href="#case-support">查看新版实现 ↓</a></div></div></article>
+        <article class="project-card" data-category="developer" id="code-review"><div class="card-image image-green code-visual" role="img" aria-label="代码审查 Agent 的分析流程示意"><div class="code-window"><div class="window-top"><i></i><i></i><i></i><span>review / pull-request</span></div><div class="code-lines"><div><span>01</span> fetch_changes(pr_url)</div><div><span>02</span> triage_files(diff)</div><div><span>03</span> analyze_with_agent()</div><div class="highlight"><span>04</span> issue: potential null access</div><div><span>05</span> persist_review(results)</div></div><div class="review-badge">● REVIEW COMPLETE</div></div><span class="image-index">06 / 06</span></div><div class="card-content"><div class="card-top"><span class="pill">开发者工具 · 本地项目</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>Code Review Agent</h3><p>输入 GitHub PR 后获取并分流变更文件，交由 LangGraph 工作流逐文件分析；FastAPI 返回任务编号，Celery 异步执行并保存结构化审查结果。</p><div class="tag-row"><span>LangGraph</span><span>Claude</span><span>Celery</span><span>PostgreSQL</span></div><div class="card-links"><a href="./code-review/">查看运行演示 →</a><a href="#case-review">阅读案例 ↓</a></div></div></article>
+      </div>
+    </section>
+
+    <section class="case-section" id="approach"><div class="wrap"><div class="section-heading"><div><p class="section-kicker">BEHIND THE WORK</p><h2>不止于演示<span class="dot">.</span></h2></div><p>这些项目里的共同方法，是让模型输出能够连接证据、业务规则与可重复的检查。</p></div><div class="principles"><div><span>01 / EVIDENCE</span><h3>让回答有来源</h3><p>检索结果保留出处与适用范围。缺少可信知识时，明确表达未知，而不是填补一个看似完整的答案。</p></div><div><span>02 / CONTROL</span><h3>让操作有边界</h3><p>涉及订单、退款或邮件等实际动作时，把身份、工具规则与人工确认放在执行路径里。</p></div><div><span>03 / VERIFICATION</span><h3>让效果可复核</h3><p>通过测试、评测样本与执行轨迹检查系统表现，同时写清演示数据和真实业务接入之间的界限。</p></div></div></div></section>
+
+    <section class="deep-section wrap" aria-label="项目案例详情"><div class="deep-title"><p class="section-kicker">PROJECT NOTES</p><h2>项目背后的具体工作</h2></div><div class="case-list"><article id="case-customer"><span class="case-num">01</span><div><h3>多 Agent 电商智能客服系统</h3><p>基于<a href="https://github.com/myrockey/ai_customer_service" target="_blank" rel="noopener noreferrer">开源客服系统</a>二次开发，提供政策问答、本人订单查询、复合咨询与人工接管。Supervisor 动态委派 FAQ、Order、General Agent，规则 Reviewer 检查缺证据、结果冲突和越权；订单归属由业务接口核验。长对话采用“摘要水位线＋最近原文＋关键条件回补”，以 MySQL 检查点恢复状态；10 条固定对话的关键锚点由 12/30 提升至 28/30。Qdrant 召回后校验政策发布状态、商品范围和有效期；24 道固定中文题中，无答案题的片段拒绝由 2/12 提升至 11/12。Agent 委派、工具调用、检索证据与模型用量可追踪；MySQL 持久化轮次，独立 Worker 处理聊天，先保存结果再通过 WebSocket 推送。仓库当前没有公开在线演示站；<a href="https://github.com/liunian66666/support-multiagent" target="_blank" rel="noopener noreferrer">源码与本地启动说明 ↗</a>。</p></div></article><article id="case-data"><span class="case-num">02</span><div><h3>企业数据分析 Agent · DeepEye-SQL</h3><p>基于<a href="https://github.com/HKUSTDial/DeepEye-SQL" target="_blank" rel="noopener noreferrer">开源 DeepEye-SQL 引擎</a>构建销售与人力资源场景的对话式分析系统，支持自然语言查数、排名、趋势、占比、多轮追问和结果可视化。业务口径检索结合关键词与向量召回、加权重排、向量缓存和故障降级；自建指标问法开发集上，Recall@3 与 MRR 均由 0.567 提升至 0.985。将离线 Text-to-SQL 流程封装为按问题调用的分析工具，由 LangGraph 按需调用业务口径、Schema、SQL 与图表工具；BIRD-dev 五库固定分层抽样的 50 题中，完整流程集合式执行准确率由 60% 提升至 76%，并非官方榜单成绩。SQLite 只读沙箱限制数据库操作、执行时长和请求开销；SSE 展示进度与用量，支持断线重连和任务恢复。<a href="../deepeye-sql/">交互案例预览</a>展示历史实测结果，不会实时调用模型；<a href="https://github.com/liunian66666/text2Sql" target="_blank" rel="noopener noreferrer">查看源码 ↗</a>。</p></div></article><article id="case-chiron"><span class="case-num">03</span><div><h3>Chiron · 求职决策与面试 Agent</h3><p>Chiron 是持续开发的求职辅助平台：简历工作台整理候选人材料，岗位评估依据简历与 JD 给出匹配判断、风险和准备建议，模拟面试按岗位要求提问、追问、评分并形成复盘。系统采用 React 前端、Java BFF 和 Python Agent 分层；评估报告保留证据来源，信息不足时请求补充或降级表达。长任务由 Worker 与检查点维持状态，事件可在 SSE 断线后重放；面试题号、幂等和追问上限由业务状态机控制。项目目前适合本地体验，仓库采用专有商业许可；公开仓库访问尚未开放。</p></div></article><article id="case-labpilot"><span class="case-num">04</span><div><h3>LabPilot</h3><p>将组会纪要抽任务、四维待办与进展记录接成周报草稿流程；任务保留原文出处，周报对缺少记录的结论标记待补充。每位用户可绑定自己的只读 Zotero 凭证，发送邮件前必须确认草稿版本。项目仍是个人原型，邮件验收使用模拟发送；公开预览只使用固定示例数据，不连接真实模型、邮箱或 Zotero。<a href="https://liunian66666.github.io/LabPilot/" target="_blank" rel="noopener noreferrer">体验示例数据预览 ↗</a> · <a href="https://github.com/liunian66666/LabPilot" target="_blank" rel="noopener noreferrer">查看源码 ↗</a></p></div></article><article id="case-support"><span class="case-num">05</span><div><h3>Support Agent</h3><p>本地新版使用 LangGraph 路由订单、退款、支付、FAQ 与转人工请求。FAQ 经范围过滤的 Milvus 检索与 Redis 缓存提供证据；演示订单从 SQLite 查询，退款和支付需人工审批，并记录幂等结果。会话与审批状态持久化，转人工工单支持处理，trace 关联检索、工具和业务结果。另有默认关闭的经验候选、审核与策略评测实验接口。<a href="https://support-agent-htg6lfc8qdjeez9bhx8b9o.streamlit.app/" target="_blank" rel="noopener noreferrer">线上 Streamlit 演示</a>是旧版，不能代表本地新版；所有交易均为演示数据。</p></div></article><article id="case-review"><span class="case-num">06</span><div><h3>Code Review Agent</h3><p>以 GitHub PR URL 为输入，获取变更文件后由 LangGraph 工作流决定分析顺序，逐文件生成问题类型、严重程度、行号与修改建议，再汇总并保存结果。FastAPI 提交任务，Celery 在后台执行，PostgreSQL 保存任务和审查记录。当前展示的是本地项目实现，未提供已验证的公开在线体验。</p></div></article></div></section>
+
+    <section class="about-section" id="about"><div class="wrap about-inner"><div><p class="section-kicker">ABOUT THE BUILDER</p><h2>把想法做成<br><em>可运行的系统。</em></h2></div><div class="about-copy"><p>我关注 AI Agent 在真实流程中的应用：何时检索、何时调用工具、何时请求人工确认，以及如何知道它是否真的做对了。</p><p>这份作品集展示当前项目实践与已知边界。项目仍在持续迭代，案例内容以各项目文档与演示环境为准。</p><a class="button button-primary" href="#top">返回顶部 <span>↑</span></a></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>曹浩冉 <small>© 2026 · AI AGENT PORTFOLIO</small></span><a href="#top">BACK TO TOP ↑</a></div></footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>
